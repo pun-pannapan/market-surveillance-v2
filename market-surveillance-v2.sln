@@ -1,0 +1,81 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31410.357
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{DD69BD00-D49F-4384-9011-47267A6CF14E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Api", "src\Erx.MarketSurveillance.Api\Erx.MarketSurveillance.Api.csproj", "{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Application", "src\Erx.MarketSurveillance.Application\Erx.MarketSurveillance.Application.csproj", "{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Domain", "src\Erx.MarketSurveillance.Domain\Erx.MarketSurveillance.Domain.csproj", "{23FD1957-14AE-4A75-8BB9-D2B12DC383BE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Infrastructure", "src\Erx.MarketSurveillance.Infrastructure\Erx.MarketSurveillance.Infrastructure.csproj", "{CDC15306-25F9-4D13-B855-3EBE9C9A0577}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{3F4E85E5-51AA-4F6B-A05B-A8C4408D729C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Api.UnitTetsts", "tests\Erx.MarketSurveillance.Api.UnitTetsts\Erx.MarketSurveillance.Api.UnitTetsts.csproj", "{1E01AA6D-0524-4B72-A22E-81880CACB2C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Application.UnitTests", "tests\Erx.MarketSurveillance.Application.UnitTests\Erx.MarketSurveillance.Application.UnitTests.csproj", "{7CA2B198-8D78-4B3E-8818-E598C256FBED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Domain.UnitTests", "tests\Erx.MarketSurveillance.Domain.UnitTests\Erx.MarketSurveillance.Domain.UnitTests.csproj", "{0C360EFE-41DD-4521-B3B7-54BECC37C05D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Erx.MarketSurveillance.Infrastructure.UnitTests", "tests\Erx.MarketSurveillance.Infrastructure.UnitTests\Erx.MarketSurveillance.Infrastructure.UnitTests.csproj", "{D416B98D-F068-44F1-9AF5-4F11BED2D7FE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23FD1957-14AE-4A75-8BB9-D2B12DC383BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23FD1957-14AE-4A75-8BB9-D2B12DC383BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23FD1957-14AE-4A75-8BB9-D2B12DC383BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23FD1957-14AE-4A75-8BB9-D2B12DC383BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDC15306-25F9-4D13-B855-3EBE9C9A0577}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDC15306-25F9-4D13-B855-3EBE9C9A0577}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDC15306-25F9-4D13-B855-3EBE9C9A0577}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDC15306-25F9-4D13-B855-3EBE9C9A0577}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E01AA6D-0524-4B72-A22E-81880CACB2C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E01AA6D-0524-4B72-A22E-81880CACB2C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E01AA6D-0524-4B72-A22E-81880CACB2C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E01AA6D-0524-4B72-A22E-81880CACB2C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7CA2B198-8D78-4B3E-8818-E598C256FBED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CA2B198-8D78-4B3E-8818-E598C256FBED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CA2B198-8D78-4B3E-8818-E598C256FBED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CA2B198-8D78-4B3E-8818-E598C256FBED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0C360EFE-41DD-4521-B3B7-54BECC37C05D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C360EFE-41DD-4521-B3B7-54BECC37C05D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C360EFE-41DD-4521-B3B7-54BECC37C05D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C360EFE-41DD-4521-B3B7-54BECC37C05D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D416B98D-F068-44F1-9AF5-4F11BED2D7FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D416B98D-F068-44F1-9AF5-4F11BED2D7FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D416B98D-F068-44F1-9AF5-4F11BED2D7FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D416B98D-F068-44F1-9AF5-4F11BED2D7FE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7916C79B-F600-4E0E-9F6E-7DF68BBF48DE} = {DD69BD00-D49F-4384-9011-47267A6CF14E}
+		{F4452CDB-5A0F-4E9D-9F8F-B71420F44C02} = {DD69BD00-D49F-4384-9011-47267A6CF14E}
+		{23FD1957-14AE-4A75-8BB9-D2B12DC383BE} = {DD69BD00-D49F-4384-9011-47267A6CF14E}
+		{CDC15306-25F9-4D13-B855-3EBE9C9A0577} = {DD69BD00-D49F-4384-9011-47267A6CF14E}
+		{1E01AA6D-0524-4B72-A22E-81880CACB2C3} = {3F4E85E5-51AA-4F6B-A05B-A8C4408D729C}
+		{7CA2B198-8D78-4B3E-8818-E598C256FBED} = {3F4E85E5-51AA-4F6B-A05B-A8C4408D729C}
+		{0C360EFE-41DD-4521-B3B7-54BECC37C05D} = {3F4E85E5-51AA-4F6B-A05B-A8C4408D729C}
+		{D416B98D-F068-44F1-9AF5-4F11BED2D7FE} = {3F4E85E5-51AA-4F6B-A05B-A8C4408D729C}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F5695872-3F0A-4D8A-AB2C-724ACA7BE0E4}
+	EndGlobalSection
+EndGlobal

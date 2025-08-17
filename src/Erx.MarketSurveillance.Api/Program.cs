@@ -1,0 +1,105 @@
+using System;
+using Autofac.Extensions.DependencyInjection;
+using Microsoft.ApplicationInsights.Extensibility;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Azure.KeyVault;
+using Microsoft.Azure.Services.AppAuthentication;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration.AzureKeyVault;
+using Microsoft.Extensions.Hosting;
+using Serilog;
+using Serilog.Exceptions;
+
+namespace Erx.MarketSurveillance.Api
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            // The initial "bootstrap" logger is able to log errors during start-up. It's completely replaced by the
+            // logger configured in `UseSerilog()` below, once configuration and dependency-injection have both been
+            // set up successfully.
+            Log.Logger = new LoggerConfiguration()
+                .WriteTo.Console()
+                .CreateBootstrapLogger();
+
+            Log.Information("Starting up!");
+
+            try
+            {
+                CreateHostBuilder(args).Build().Run();
+                Log.Information("Stopped cleanly");
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "An unhandled exception occurred during bootstrapping");
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
+        }
+
+        public static IHostBuilder CreateHostBuilder(string[] args) =>
+            Host.CreateDefaultBuilder(args)
+                .UseServiceProviderFactory(new AutofacServiceProviderFactory())
+                .ConfigureAppConfiguration((context, config) =>
+                {
+                    var environment = context.HostingEnvironment.EnvironmentName;
+                    config.AddJsonFile("appsettings.json", optional: false, reloadOnChange: true);
+                    config.AddJsonFile($"appsettings.{environment}.json", optional: true, reloadOnChange: true);
+
+                    var c = config.Build();
+#if DEBUG
+                    var tokenProvider = new AzureServiceTokenProvider("RunAs=Developer; DeveloperTool=VisualStudio");
+#else
+                    var tokenProvider = new AzureServiceTokenProvider();
+#endif
+                    var keyVaultClient = new KeyVaultClient((authority, resource, scope) => tokenProvider.KeyVaultTokenCallback(authority, resource, scope));
+                    config.AddAzureKeyVault(c["KeyVaultUri"], keyVaultClient, new DefaultKeyVaultSecretManager());
+                    config.AddEnvironmentVariables();
+#if DEBUG
+                    config.AddJsonFile("local.settings.json", optional: true, reloadOnChange: true);
+#endif
+                })
+                .UseSerilog((context, services, loggerConfiguration) =>
+                {
+                    if (!string.IsNullOrWhiteSpace(context.Configuration["APPINSIGHTS_INSTRUMENTATIONKEY"]))
+                    {
+                        loggerConfiguration
+                            .WriteTo.ApplicationInsights(new TelemetryConfiguration
+                            {
+                                InstrumentationKey = context.Configuration["APPINSIGHTS_INSTRUMENTATIONKEY"]
+                            }, TelemetryConverter.Traces);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(context.Configuration["Seq:HostName"]) &&
+                        !string.IsNullOrWhiteSpace(context.Configuration["Seq:ApiKey"]))
+                    {
+                        loggerConfiguration
+                            .WriteTo.Seq(context.Configuration["Seq:HostName"],
+                                apiKey: context.Configuration["Seq:ApiKey"]);
+                    }
+
+                    loggerConfiguration
+#if DEBUG
+                        .Enrich.WithProperty("Environment", "Local")
+#else
+                        .Enrich.WithProperty("Environment", context.Configuration["ASPNETCORE_ENVIRONMENT"])
+#endif
+                        .Enrich.FromLogContext()
+                        .Enrich.WithEnvironmentUserName()
+                        .Enrich.WithMachineName()
+                        .Enrich.WithClientAgent()
+                        .Enrich.WithClientIp()
+                        .Enrich.WithCorrelationId()
+                        .Enrich.WithExceptionDetails()
+                        .ReadFrom.Configuration(context.Configuration)
+                        .ReadFrom.Services(services);
+                })
+                .ConfigureWebHostDefaults(webBuilder =>
+                {
+                    webBuilder.UseStartup<Startup>();
+                });
+    }
+}
